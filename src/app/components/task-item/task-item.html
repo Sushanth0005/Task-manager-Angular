@@ -1,0 +1,13 @@
+<div class="d-flex align-items-center gap-2">
+  <input class="form-check-input mt-0" type="checkbox" [checked]="task.completed" (change)="toggle()" />
+
+  <span class="flex-grow-1" [ngClass]="{ 'text-decoration-line-through text-muted': task.completed }">
+    {{ task.title }}
+    <span class="badge text-bg-secondary ms-2">{{ task.category }}</span>
+    @if (task.dueDate) {
+      <small class="ms-2 text-muted">[Due: {{ task.dueDate }}]</small>
+    }
+  </span>
+
+  <button class="btn btn-sm btn-outline-danger" (click)="delete()">❌</button>
+</div>

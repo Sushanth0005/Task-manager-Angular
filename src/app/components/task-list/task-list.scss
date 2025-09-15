@@ -1,0 +1,49 @@
+$primary: #4a90e2;
+$danger: #e74c3c;
+$gray: #bdc3c7;
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  .btn-group {
+    display: flex;
+    gap: 0.4rem;
+
+    button {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid $primary;
+      border-radius: 6px;
+      background: none;
+      color: $primary;
+      cursor: pointer;
+      font-size: 0.85rem;
+
+      &.active,
+      &:hover {
+        background: $primary;
+        color: white;
+      }
+    }
+  }
+
+  select {
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid $gray;
+    font-size: 0.85rem;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.empty {
+  text-align: center;
+  color: $gray;
+  font-style: italic;
+}

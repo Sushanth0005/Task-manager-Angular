@@ -1,0 +1,24 @@
+<form (ngSubmit)="addTask()" class="row g-2 align-items-end">
+  <div class="col-12 col-md-6">
+    <label class="form-label">Task</label>
+    <input class="form-control" type="text" [(ngModel)]="title" name="title" placeholder="Enter task..." required />
+  </div>
+
+  <div class="col-6 col-md-3">
+    <label class="form-label">Category</label>
+    <select class="form-select" [(ngModel)]="category" name="category">
+      <option value="Work">Work</option>
+      <option value="Personal">Personal</option>
+      <option value="Urgent">Urgent</option>
+    </select>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <label class="form-label">Due Date</label>
+    <input class="form-control" type="date" [(ngModel)]="dueDate" name="dueDate" />
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Add Task</button>
+  </div>
+</form>

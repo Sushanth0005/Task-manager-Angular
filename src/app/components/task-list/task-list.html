@@ -1,0 +1,35 @@
+<!-- Filters -->
+<div class="d-flex align-items-center gap-2 mb-3">
+  <!-- Status filter buttons -->
+  <div class="btn-group" role="group">
+    <button class="btn btn-outline-primary"
+            [class.active]="statusFilter() === 'all'"
+            (click)="setStatusFilter('all')">All</button>
+    <button class="btn btn-outline-primary"
+            [class.active]="statusFilter() === 'pending'"
+            (click)="setStatusFilter('pending')">Pending</button>
+    <button class="btn btn-outline-primary"
+            [class.active]="statusFilter() === 'completed'"
+            (click)="setStatusFilter('completed')">Completed</button>
+  </div>
+
+  <!-- Category select -->
+  <select class="form-select w-auto"
+          (change)="setCategoryFilter($any($event.target).value)">
+    @for (c of categories; track c) {
+      <option [selected]="categoryFilter() === c">{{ c }}</option>
+    }
+  </select>
+</div>
+
+<!-- List -->
+<div class="list-group">
+  @for (task of filtered(); track task.id) {
+    <app-task-item [task]="task"
+                   class="list-group-item list-group-item-action p-2">
+    </app-task-item>
+  }
+  @if (filtered().length === 0) {
+    <div class="text-muted">No tasks match the selected filters.</div>
+  }
+</div>

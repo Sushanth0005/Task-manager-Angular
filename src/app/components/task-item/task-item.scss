@@ -1,0 +1,59 @@
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid $gray;
+  border-radius: 8px;
+  background: white;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  }
+
+  input[type='checkbox'] {
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+
+  span {
+    flex: 1;
+    font-size: 0.95rem;
+  }
+
+  .badge {
+    background: $gray;
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    margin-left: 0.4rem;
+  }
+
+  small {
+    font-size: 0.75rem;
+    color: $dark;
+    margin-left: 0.4rem;
+  }
+
+  &.completed span {
+    text-decoration: line-through;
+    color: $gray;
+  }
+
+  button {
+    background: $danger;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+
+    &:hover {
+      background: darken($danger, 10%);
+    }
+  }
+}
